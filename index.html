@@ -1,0 +1,62 @@
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>Jogo Client-Side em VR</title>
+    <script src="https://aframe.io/releases/1.4.0/aframe.min.js"></script>
+  </head>
+  <body>
+    <a-scene>
+      <!-- Céu e chão -->
+      <a-sky color="#ECECEC"></a-sky>
+      <a-plane rotation="-90 0 0" width="20" height="20" color="#7BC8A4"></a-plane>
+
+      <!-- Texto explicativo -->
+      <a-text value="Olhe para os blocos e veja o que acontece!"
+              position="-2 3 -5" color="black" width="6"></a-text>
+
+      <!-- Bloco HTML -->
+      <a-box id="htmlBox" position="-3 1.5 -4" color="white"></a-box>
+      <a-text value="HTML: Estrutura" position="-4 0.5 -4" color="black" width="3"></a-text>
+
+      <!-- Bloco CSS -->
+      <a-box id="cssBox" position="0 1.5 -4" color="purple"></a-box>
+      <a-text value="CSS: Estilo" position="-1 0.5 -4" color="black" width="3"></a-text>
+
+      <!-- Bloco JS -->
+      <a-box id="jsBox" position="3 1.5 -4" color="orange"></a-box>
+      <a-text id="msg" value="JS: Interação" position="2 0.5 -4" color="black" width="3"></a-text>
+
+      <!-- Cursor (representa piscada/olhar) -->
+      <a-entity camera look-controls>
+        <a-cursor
+          id="cursor"
+          fuse="true"
+          fuse-timeout="800"
+          color="black">
+        </a-cursor>
+      </a-entity>
+    </a-scene>
+
+    <script>
+      // HTML Box (estrutura: aparece algo novo)
+      document.querySelector('#htmlBox').addEventListener('click', () => {
+        document.querySelector('#htmlBox').setAttribute('color', 'lightblue');
+      });
+
+      // CSS Box (estilo: muda aparência)
+      document.querySelector('#cssBox').addEventListener('click', () => {
+        document.querySelector('#cssBox').setAttribute('color', 'pink');
+      });
+
+      // JS Box (interação: pisca + mensagem muda)
+      const jsBox = document.querySelector('#jsBox');
+      const msg = document.querySelector('#msg');
+
+      jsBox.addEventListener('click', () => {
+        jsBox.setAttribute('color', 'yellow');
+        jsBox.setAttribute('animation', 'property: opacity; from: 1; to: 0; dur: 300; dir: alternate; loop: 3;');
+        msg.setAttribute('value', 'JS fez a mágica!');
+      });
+    </script>
+  </body>
+</html>
